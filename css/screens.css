@@ -1,0 +1,81 @@
+/* Layout of each screen. */
+
+/* ---------- Wheel ---------- */
+
+#screen-wheel .wheel-disk {
+  position: absolute;
+  left: 35px;
+  top: 109px;
+}
+
+.wheel-controls > * {
+  position: absolute;
+}
+
+.wheel-controls .image-button--spin { left: 126px; top: 409px; }
+.wheel-controls .button { left: 102px; top: 409px; }
+.wheel-controls .image-button--add { left: 191px; top: 405px; }
+.wheel-controls[data-state="landed"] .image-button--add { left: 205px; }
+
+/* ---------- All Tasks ---------- */
+
+#screen-tasks .tabs {
+  position: absolute;
+  left: 61px;
+  top: 61px;
+}
+
+.task-list {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;              /* the empty part must not cover the tabs */
+}
+
+/* The rows' box starts just below the tabs, so scrolled rows never pass under them. */
+.task-list .rows {
+  position: absolute;
+  inset: 93px 0 0 56px;
+  padding: 10px 0 0 7px;
+  pointer-events: auto;
+}
+
+.task-list--long .rows {
+  overflow: hidden auto;
+  scrollbar-width: none;             /* the screens show no scroll bar */
+  overscroll-behavior: contain;
+  padding-bottom: 85px;              /* the last row can scroll clear of Add and the fade */
+  scroll-padding: 10px 0 85px;
+}
+
+/* Add follows the last row; a long list keeps it where the fifth row puts it. */
+#screen-tasks .image-button--add {
+  position: absolute;
+  left: 156px;
+  top: calc(106px + var(--rows-shown) * (var(--row-height) + var(--row-gap)));
+}
+
+.tasks-message {
+  position: absolute;
+  left: 63px;
+  top: 239px;
+  width: 246px;
+  text-align: center;
+}
+
+#screen-tasks.is-empty .image-button--add {
+  left: 162px;
+  top: 266px;
+}
+
+/* ---------- Settings ---------- */
+
+#screen-settings > :not(.stars) {
+  position: absolute;
+}
+
+.settings-heading { left: 63px; top: 63px; }
+.settings-text { left: 63px; top: 93px; white-space: nowrap; }
+#screen-settings .button { left: 61px; top: 126px; }
+.settings-done { left: 75px; top: 181px; }
+.done-file { margin-top: 6px; }
+.settings-version { left: 0; right: 0; top: 446px; text-align: center; }

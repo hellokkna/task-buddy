@@ -1,0 +1,67 @@
+/* Page reset, the app window and the four text styles. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  background: var(--interface-surface);
+}
+
+body {
+  margin: 0;
+  min-width: var(--app-width);
+  min-height: max(100vh, var(--app-height));
+  display: grid;
+  place-items: center;               /* centred when the window is larger */
+  font: var(--text-details);
+  color: var(--interface-text);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+  font: inherit;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  position: relative;
+  width: var(--app-width);
+  height: var(--app-height);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--interface-surface);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.text-heading { font: var(--text-heading); }
+.text-label   { font: var(--text-label); }
+.text-button  { font: var(--text-button); }
+.text-details { font: var(--text-details); }
+
+/* Text for screen readers only, such as the words of the hand-lettered images. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Focus outlines are the browser's own. Never remove them. */

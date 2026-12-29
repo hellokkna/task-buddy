@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Buddy</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/app-icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png">
+
+  <!-- Gaegu 400 and 700. display=swap shows the fallback font until it loads. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;display=swap">
+
+  <!-- Order matters: tokens first, motion last (it switches durations off for reduced motion). -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/motion.css">
+
+  <!-- Ordinary scripts, so the app also opens by double-clicking this file. app.js runs last. -->
+  <script defer src="js/store.js"></script>
+  <script defer src="js/dates.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/stars.js"></script>
+  <script defer src="js/wheel.js"></script>
+  <script defer src="js/tasks.js"></script>
+  <script defer src="js/calendar.js"></script>
+  <script defer src="js/form.js"></script>
+  <script defer src="js/settings.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <!-- The app window: always 360 x 520. -->
+  <div class="app" id="app">
+    <main>
+      <section class="screen" id="screen-wheel" aria-label="Wheel"></section>
+      <section class="screen" id="screen-tasks" aria-label="All Tasks" hidden></section>
+      <section class="screen" id="screen-settings" aria-label="Settings" hidden></section>
+    </main>
+  </div>
+</body>
+</html>

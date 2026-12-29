@@ -1,0 +1,23 @@
+/* Animations are added in the animation round.
+   Reduced motion: every movement is instant. The waits in tokens.css are kept. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --time-hover: 0ms;
+    --time-tab: 0ms;
+    --time-page: 0ms;
+    --time-popup-in: 0ms;
+    --time-popup-out: 0ms;
+    --time-calendar: 0ms;
+    --time-cover: 0ms;
+    --time-menu: 0ms;
+    --time-card-in: 0ms;
+    --time-card-out: 0ms;
+    --time-message: 0ms;
+    --time-disc-in: 0ms;
+    --time-spin: 0ms;
+    --time-mark-out: 0ms;
+    --time-shake: 0ms;
+    --time-icon-turn: 0ms;
+  }
+}

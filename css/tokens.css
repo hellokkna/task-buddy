@@ -1,0 +1,137 @@
+/* Task Buddy tokens: the only place colours, sizes and durations are defined.
+   Names follow the Figma Variables: "Interface/wheel base" is --interface-wheel-base.
+   Numbers such as (D4) point to DECISIONS.md. */
+
+:root {
+  /* Interface */
+  --interface-surface: #FFFFFF;
+  --interface-text: #5C5C5C;
+  --interface-accent: #FFECA4;
+  --interface-rail: #D8DEF9;
+  --interface-outline: #5A72B4;      /* outlines and icons only, never text */
+  --interface-error: #D03A30;
+  --interface-wheel: #7F99DD;        /* only black text may sit on this */
+  --interface-wheel-base: #090909;
+
+  /* Buttons */
+  --buttons-hover-fill: #D8DEF9;
+  --buttons-pressed-fill: #4F66AD;
+  --buttons-disabled-fill: rgb(255 236 164 / 70%);
+  --buttons-disabled-outline: rgb(255 236 164 / 70%);
+  --buttons-disabled-text: rgb(92 92 92 / 50%);
+  --buttons-error-hover-fill: #FFD6D3;
+  --buttons-error-pressed-fill: #B4281F;
+  --buttons-error-disabled-fill: rgb(255 255 255 / 70%);
+  --buttons-error-disabled-outline: rgb(208 58 48 / 50%);
+
+  /* Uses agreed in DECISIONS.md that have no Figma Variable */
+  --landed-text: #000000;                                /* (D4) */
+  --error-dark: var(--buttons-error-pressed-fill);       /* (D5) error button text, banner outline */
+
+  /* Layers */
+  --scrim: rgb(0 0 0 / 40%);
+  --veil: rgb(255 255 255 / 95%);
+
+  /* Category discs */
+  --category-work: #A5DB8C;
+  --category-personal: #7AC4F1;
+  --category-email: #FFAA8E;
+  --category-errand: #FFD356;
+  --category-search: #8FE0D8;
+  --category-other: #D3D3DC;
+
+  /* Background stars: always used at --stars-opacity */
+  --stars-coral: #FF6B55;
+  --stars-yellow: #FFE066;
+  --stars-green: #8CCB6E;
+  --stars-pink: #FFA9A0;
+  --stars-blue: #6F8DEB;
+  --stars-red: #E0393A;
+  --stars-sky: #A8B4F2;
+  --stars-opacity: 0.32;
+
+  /* Type */
+  --font-family: "Gaegu", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-regular: 400;
+  --font-bold: 700;
+  --text-heading: var(--font-bold) 24px/30px var(--font-family);
+  --text-label: var(--font-bold) 16px/20px var(--font-family);
+  --text-button: var(--font-bold) 18px/22px var(--font-family);
+  --text-details: var(--font-regular) 16px/20px var(--font-family);
+  --text-row-title: var(--font-bold) 18px/16px var(--font-family);   /* (D8) */
+  --text-date-pill: var(--font-bold) 13px/19px var(--font-family);    /* (D9) */
+
+  /* Sizes */
+  --app-width: 360px;
+  --app-height: 520px;
+  --content-x: 63px;
+  --content-width: 281px;
+  --page-margin: 16px;
+  --rail-width: 47px;                /* rail and pill measured from the screens */
+  --rail-height: 145px;
+  --rail-top: 26px;
+  --rail-radius: 20px;
+  --rail-item: 35px;
+  --rail-item-gap: 8px;
+  --pill-inset: 7px;
+  --pill-height: 19px;
+  --row-width: 248px;                /* (D7) */
+  --row-height: 60px;
+  --row-radius: 25px;
+  --edit-size: 36px;                 /* the target; the pencil in it is drawn at 25 px */
+  --fade-height: 98px;
+  --row-gap: 8px;
+  --field-height: 44px;
+  --textarea-height: 88px;
+  --button-height: 35px;
+  --target-min: 24px;
+  --target-close: 40px;
+  --field-radius: 14px;
+  --menu-height: 233px;              /* the open category list, field included */
+  --popup-width: 317px;
+  --popup-height: 487px;
+  --popup-padding: 16px;
+  --popup-radius: 16px;
+  --popup-top-form: 16px;            /* (D10) */
+  --popup-top-calendar: 65px;        /* (D10) */
+  --popup-height-calendar: 390px;
+  --week-height: 38px;
+  --dialog-gap: 12px;
+  --day-size: 37px;
+  --disc-size: 290px;
+  --disc-face-size: 270px;
+  --disc-label-size: 111px;
+  --disc-hole-size: 10px;
+  --category-disc-size: 47px;
+  --banner-height: 52px;
+  --banner-radius: 20px;
+  --radius-pill: 999px;
+
+  /* Easing: appearing eases out, leaving eases in */
+  --ease-appear: ease-out;
+  --ease-leave: ease-in;
+  --ease-spin: cubic-bezier(0.35, 0.455, 0.78, 1);  /* (D42) an ease-out: 4 turns in 2.35 seconds start at 2.21 turns a second */
+  --ease-shake: ease-in-out;         /* (D56) used for each swing */
+
+  /* Durations: movement. motion.css sets these to 0 for reduced motion. */
+  --time-hover: 100ms;
+  --time-tab: 100ms;
+  --time-page: 150ms;
+  --time-popup-in: 200ms;
+  --time-popup-out: 150ms;
+  --time-calendar: 150ms;
+  --time-cover: 150ms;               /* banner, dialog, Saving, Exporting */
+  --time-menu: 150ms;
+  --time-card-in: 250ms;
+  --time-card-out: 150ms;
+  --time-message: 150ms;
+  --time-disc-in: 150ms;             /* (D83) the white disc, before it turns */
+  --time-spin: 2350ms;               /* (D97) with --time-disc-in, 2.5 seconds from SPIN to the card */
+  --time-mark-out: 200ms;            /* (D83) sheen, label and dot, at the end of the spin */
+  --time-shake: 600ms;               /* (D56) */
+  --time-icon-turn: 1000ms;          /* (D86) one turn of the saving icon */
+
+  /* Durations: waiting. Kept with reduced motion. */
+  --wait-complete: 1500ms;
+  --wait-cover-min: 500ms;           /* (D34, D98) */
+}
