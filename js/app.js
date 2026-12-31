@@ -8,6 +8,18 @@ const screens = {
 };
 let currentScreen = "wheel";
 
+// The largest scale at which the whole app fits the window (D103). See #app in base.css.
+function fitToWindow() {
+  const scale = Math.min(
+    window.innerWidth / parseFloat(readToken("--app-width")),
+    window.innerHeight / parseFloat(readToken("--app-height")),
+  );
+  document.documentElement.style.setProperty("--app-scale", scale);
+}
+
+fitToWindow();
+window.addEventListener("resize", fitToWindow);
+
 const rail = createRail({ active: currentScreen, onSelect: showScreen });
 
 async function showScreen(name) {

@@ -13,10 +13,6 @@ html {
 
 body {
   margin: 0;
-  min-width: var(--app-width);
-  min-height: max(100vh, var(--app-height));
-  display: grid;
-  place-items: center;               /* centred when the window is larger */
   font: var(--text-details);
   color: var(--interface-text);
 }
@@ -42,6 +38,16 @@ button, input, textarea {
   overflow: hidden;
   isolation: isolate;
   background: var(--interface-surface);
+}
+
+/* (D103) The app fills the window: everything in it scales together by --app-scale, which
+   app.js sets. It is centred on whole pixels, so nothing is blurred. */
+#app {
+  position: fixed;
+  left: round((100vw - var(--app-width) * var(--app-scale, 1)) / 2, 1px);
+  top: round((100vh - var(--app-height) * var(--app-scale, 1)) / 2, 1px);
+  transform: scale(var(--app-scale, 1));
+  transform-origin: 0 0;
 }
 
 .screen {
